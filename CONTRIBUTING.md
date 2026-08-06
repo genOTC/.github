@@ -38,6 +38,36 @@ This document describes the contribution process across all genOTC repositories.
 - Review for correctness, clarity, and maintainability.
 - Address all blocking comments before merging.
 
+## Comments
+
+This follows *[Clean Code](https://en.wikipedia.org/wiki/Robert_C._Martin)*: readable code needs no explanation. A comment is a liability, not an asset - it must be maintained alongside the code it describes, and nothing enforces that it stays in sync. A comment that drifts from the code it describes is worse than no comment: it actively misleads the next reader. Comments also add reading overhead: a reviewer has to hold both the code and the comment in mind and check they still agree.
+
+- Comments are discouraged. A comment that describes what the code does signals a naming or structuring problem; fix the code, don't annotate it.
+- Exception: explain an implementation choice useful to the reviewer, i.e. a decision, an external constraint, or a pitfall the code cannot show on its own. The comment answers *why*, never *what*.
+- No history comments. A comment describes the current state of the code, never its evolution (e.g. "now that X is removed", "previously handled by Y", "kept for the old API"). History belongs in Git and pull requests.
+- No commented-out code. Delete dead code instead of leaving it commented; Git history keeps it retrievable if needed.
+- Does not apply to public API documentation expected by the language ecosystem (Python docstrings, Godoc, published-package JSDoc) or tooling directives (`// eslint-disable-next-line`, `# type: ignore`).
+
+```python
+# Discouraged: paraphrases the code.
+# Loop over the items and sum the values
+total = sum(item.value for item in items)
+
+# Discouraged: compensates for a poor name.
+# Items not yet processed
+items_list = [i for i in items if not i.processed_at]
+# Correct: the name carries the information.
+pending_items = [item for item in items if not item.processed_at]
+
+# Discouraged: history.
+# Now that the old code path is gone, we can call the function directly
+process(item)
+
+# Correct: external constraint invisible in the code.
+# The downstream API rejects batches above 100 items, so we chunk here.
+batches = chunk(items, 100)
+```
+
 ## Testing
 
 - All non-trivial changes must include or update relevant automated tests.
