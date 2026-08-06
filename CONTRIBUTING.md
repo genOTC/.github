@@ -48,5 +48,6 @@ This document describes the contribution process across all genOTC repositories.
 - Correctness over cleverness.
 - Small, focused changes.
 - Tests are not optional.
-- Document the why, not the what.
-- Leave the code better than you found it.
+- [Boy Scout Rule](https://lawsofsoftwareengineering.com/laws/boy-scout-rule/): leave the code better than you found it. Do not over-refactor it, only clean what you're working on.
+- [KISS](https://lawsofsoftwareengineering.com/laws/kiss-principle/): start with the simplest solution. Technical complexity will show up on its own, even when you follow this rule.
+- [YAGNI](https://lawsofsoftwareengineering.com/laws/yagni/): when in doubt about whether something is useful, assume it isn't until proven otherwise.
