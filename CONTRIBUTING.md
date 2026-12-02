@@ -11,17 +11,42 @@ This document describes the contribution process across all genOTC repositories.
 
 ## Commits
 
-- Follow the [Conventional Commits](https://www.conventionalcommits.org/) specification (`type(scope): subject`).
-- Write commit messages in lowercase only.
-- Write commit messages in the imperative mood.
+A commit message is a subject line and, when the change needs an explanation, a blank line and a
+body. Trailers such as `Co-Authored-By:` go at the end of the body. The subject line follows [Conventional Commits](https://www.conventionalcommits.org/):
+
+```
+fix(parser): accept an empty input file
+
+The parser rejects an empty file as a syntax error, so a run with nothing to process fails instead
+of producing an empty result. Treat an empty file as zero records.
+
+Co-Authored-By: Name <name@example.com>
+```
+
+- The subject line is `type(scope): summary`. Conventional Commits calls the summary the
+  "description", and calls trailers "footers".
+- The type says what kind of change the commit makes:
+  - `feat`: a new capability
+  - `fix`: a bug fix
+  - `refactor`: a change of structure that keeps behaviour
+  - `test`: tests only
+  - `docs`: documentation only
+  - `chore`: build, CI, tooling and other maintenance
+- The scope is optional. It names a module or area (`parser`, `api`, `ci`), never a file name.
+- The type and the scope are in lower case. The summary starts in lower case, is in the imperative
+  mood, and has no full stop at the end.
+- The body is written in ordinary sentences.
+- A breaking change adds `!` after the type or scope (`feat(api)!: …`), or a `BREAKING-CHANGE:`
+  trailer that describes it.
+- Trailers use git's format: `Token: value`, with `-` in place of spaces in the token.
+- Ticket IDs go in the pull request title and description, not in commit messages.
 - Keep each commit focused on a single concern.
-- Reference relevant context (issue, ticket, discussion).
 - Never commit secrets, credentials, or production data.
 
 ## Versioning
 
 - Follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`) for all released artifacts.
-- Conventional commit types drive version bumps: `fix:` → PATCH, `feat:` → MINOR, `BREAKING CHANGE:` footer or `!` suffix → MAJOR.
+- Conventional commit types drive version bumps: `fix:` → PATCH, `feat:` → MINOR, `BREAKING-CHANGE:` trailer or `!` suffix → MAJOR.
 
 ## Pull requests
 

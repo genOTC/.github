@@ -12,5 +12,5 @@
 - [ ] Tests added or updated (unit and/or integration tests covering the new behavior and edge cases)
 - [ ] Documentation updated where relevant (README.md, AI files, internal docs, inline comments)
 - [ ] No secrets, credentials, or sensitive data committed (no `.env`, API keys, tokens, production data)
-- [ ] Breaking changes documented (migration notes, `BREAKING CHANGE:` footer, SemVer MAJOR bump if applicable)
+- [ ] Breaking changes documented (migration notes, `BREAKING-CHANGE:` trailer, SemVer MAJOR bump if applicable)
 - [ ] Downstream consumers considered (cross-repo checklist to see potential dependencies)
